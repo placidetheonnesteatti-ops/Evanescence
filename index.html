@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>Éphémère — Messagerie</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="app-shell">
+
+    <aside class="sidebar">
+
+      <div class="brand">
+        <span class="brand-mark">É</span>
+        <div>
+          <strong>éphémère</strong>
+          <small>La discussion, sans pression.</small>
+        </div>
+      </div>
+
+      <section class="profile-card">
+        <div class="avatar avatar-me">C</div>
+
+        <div class="profile-copy">
+          <strong>Camille</strong>
+          <span id="myPresence">En ligne</span>
+        </div>
+
+        <button class="icon-btn" id="settingsBtn">⚙</button>
+      </section>
+
+      <div class="presence-toggle">
+        <div>
+          <strong>Disponibilité</strong>
+          <small>Vos amis voient votre statut.</small>
+        </div>
+
+        <label class="switch">
+          <input type="checkbox" id="doNotDisturb">
+          <span></span>
+        </label>
+      </div>
+
+      <div class="quiet-note" id="quietNote">
+        Vous êtes disponible pour discuter.
+      </div>
+
+      <div class="section-heading">
+        <span>MESSAGES</span>
+        <button id="newChatBtn">＋</button>
+      </div>
+
+      <div class="contact-list" id="contactList"></div>
+
+      <div class="sidebar-foot">
+        Démo locale · Aucun compte réel
+      </div>
+
+    </aside>
+
+    <section class="chat-panel">
+
+      <header class="chat-header">
+
+        <div class="contact-heading">
+          <div class="avatar" id="chatAvatar">A</div>
+
+          <div>
+            <strong id="chatName">Alex</strong>
+            <small id="chatPresence">En ligne</small>
+          </div>
+        </div>
+
+        <div class="header-actions">
+
+          <label class="expiry-label">
+            Effacement après lecture
+
+            <select id="expirySelect">
+              <option value="10">10 secondes</option>
+              <option value="30">30 secondes</option>
+              <option value="60">1 minute</option>
+              <option value="120">2 minutes</option>
+            </select>
+          </label>
+
+          <button class="icon-btn" id="infoBtn">ⓘ</button>
+
+        </div>
+
+      </header>
+
+      <div class="notice-bar">
+        <span>✦</span>
+        Les messages s'effacent automatiquement après leur lecture.
+      </div>
+
+      <div class="messages" id="messages" aria-live="polite"></div>
+
+      <div class="typing-indicator" id="typingIndicator"></div>
+
+      <form class="composer" id="messageForm">
+
+        <input
+          id="messageInput"
+          type="text"
+          maxlength="1000"
+          placeholder="Écrire un message…"
+          autocomplete="off"
+        >
+
+        <button class="send-btn" type="submit">
+          ➤
+        </button>
+
+      </form>
+
+      <div class="composer-hint">
+        Pas d'obligation de répondre immédiatement.
+        Respectez la disponibilité de chacun.
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FENÊTRE D'INFORMATIONS -->
+
+  <dialog id="infoDialog">
+
+    <button class="dialog-close" data-close>×</button>
+
+    <h2>Comment fonctionne Éphémère ?</h2>
+
+    <p>
+      Le délai d'effacement commence lorsque le destinataire
+      ouvre le message. Le réglage par défaut est de 10 secondes.
+    </p>
+
+    <p>
+      Après 1 min 50 s sans réponse, un rappel apparaît :
+    </p>
+
+    <ul>
+      <li>
+        <b>Vu et ignoré</b> : message reçu mais pas encore ouvert.
+      </li>
+
+      <li>
+        <b>Lu et ignoré</b> : message ouvert, sans réponse.
+      </li>
+    </ul>
+
+    <p>
+      Le statut « En ligne, ne veut pas discuter »
+      permet de signaler son indisponibilité.
+    </p>
+
+  </dialog>
+
+  <!-- NOUVELLE DISCUSSION -->
+
+  <dialog id="newChatDialog">
+
+    <button class="dialog-close" data-close>×</button>
+
+    <h2>Nouvelle discussion</h2>
+
+    <p>Choisissez un contact.</p>
+
+    <div
+      id="newContactChoices"
+      class="new-contact-choices">
+    </div>
+
+  </dialog>
+
+  <script src="app.js"></script>
+
+</body>
+</html>
