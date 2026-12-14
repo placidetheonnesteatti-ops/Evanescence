@@ -5,7 +5,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#101827">
-  <title>Éphémère — Messagerie</title>
+  <meta name="description" content="Évanescence — la discussion, sans pression.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Évanescence — Messagerie</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -17,16 +24,16 @@
       <div class="brand">
         <span class="brand-mark">É</span>
         <div>
-          <strong>éphémère</strong>
+          <strong>Évanescence</strong>
           <small>La discussion, sans pression.</small>
         </div>
       </div>
 
       <section class="profile-card">
-        <div class="avatar avatar-me">C</div>
+        <div class="avatar avatar-me">É</div>
 
         <div class="profile-copy">
-          <strong>Camille</strong>
+          <strong>Vous</strong>
           <span id="myPresence">En ligne</span>
         </div>
 
@@ -57,7 +64,7 @@
       <div class="contact-list" id="contactList"></div>
 
       <div class="sidebar-foot">
-        Démo locale · Aucun compte réel
+        Version de démonstration · Messages non synchronisés
       </div>
 
     </aside>
@@ -134,7 +141,7 @@
 
     <button class="dialog-close" data-close>×</button>
 
-    <h2>Comment fonctionne Éphémère ?</h2>
+    <h2>Comment fonctionne Évanescence ?</h2>
 
     <p>
       Le délai d'effacement commence lorsque le destinataire
@@ -180,6 +187,16 @@
   </dialog>
 
   <script src="app.js"></script>
+  <script>
+    // Enregistrement du service worker pour l'installation PWA et le mode hors connexion.
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js").catch(error => {
+          console.error("Enregistrement du service worker impossible :", error);
+        });
+      });
+    }
+  </script>
 
 </body>
 </html>
